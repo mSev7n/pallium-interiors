@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pallium Interiors &amp; Designs — Tailored Interiors in Lagos</title>
+<meta name="description" content="Pallium designs bespoke residential and commercial interiors in Lagos — spaces draped in intention, tailored to how you actually live and work.">
+<meta property="og:title" content="Pallium Interiors &amp; Designs — Lagos">
+<meta property="og:description" content="Bespoke residential &amp; commercial interiors in Lagos. Considered, tactile, unmistakably yours.">
+<meta property="og:image" content="assets/hero_interior.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,400;1,9..144,500&amp;family=Manrope:wght@300;400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<style>
+  :root{
+    --charcoal:#1B1712;
+    --charcoal-dark:#13100C;
+    --charcoal-2:#241F18;
+    --plaster:#EDE6D9;
+    --plaster-2:#E3DAC8;
+    --plaster-3:#D6CBBA;
+    --ink:#2A2419;
+    --olive:#5E6A48;
+    --olive-light:#7A895F;
+    --brass:#A9803F;
+    --brass-light:#C9A465;
+    --brass-glow:rgba(201, 164, 101, 0.18);
+    --rust:#8B4A32;
+    --rust-light:#A65B40;
+    --line: rgba(42,36,25,0.14);
+    --line-dark: rgba(237,230,217,0.14);
+    --glass-bg: rgba(23, 19, 14, 0.88);
+    --glass-border: rgba(237, 230, 217, 0.12);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--plaster);
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    font-weight:400;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--olive);color:var(--plaster);}
+
+  /* Typography Utilities */
+  .serif{font-family:'Fraunces',serif;}
+  .mono{font-family:'IBM Plex Mono',monospace; letter-spacing:0.06em; text-transform:uppercase;}
+  a{color:inherit;text-decoration:none; transition: all 0.3s ease;}
+  img{display:block;width:100%;height:100%;object-fit:cover;}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 6vw;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar{width:8px;}
+  ::-webkit-scrollbar-track{background:var(--charcoal-dark);}
+  ::-webkit-scrollbar-thumb{background:var(--brass); border-radius:4px;}
+  ::-webkit-scrollbar-thumb:hover{background:var(--brass-light);}
+
+  /* ---------- FIXED HEADER & NAVIGATION (FIXED OVERLAP & CLASHING) ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:1000;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:1.4rem 6vw;
+    background:var(--glass-bg);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--glass-border);
+    transition:padding 0.4s cubic-bezier(.16,1,.3,1), background 0.4s, border-color 0.4s, box-shadow 0.4s;
+    color:var(--plaster);
+  }
+  header.scrolled{
+    padding:0.95rem 6vw;
+    background:rgba(19, 16, 12, 0.96);
+    border-bottom:1px solid rgba(201, 164, 101, 0.25);
+    box-shadow:0 12px 40px rgba(0,0,0,0.5);
+  }
+  .logo{
+    font-family:'Fraunces',serif; font-weight:500; font-size:1.2rem; letter-spacing:0.02em;
+    display:flex; align-items:center; gap:0.5rem; color:var(--plaster);
+  }
+  .logo em{font-style:italic; font-weight:400; opacity:0.75; color:var(--brass-light);}
+  
+  nav ul{display:flex; gap:2.2rem; list-style:none; align-items:center;}
+  nav a{
+    font-size:0.76rem; letter-spacing:0.08em; text-transform:uppercase; font-family:'IBM Plex Mono',monospace;
+    color:rgba(237,230,217,0.85); position:relative; padding:0.4rem 0;
+  }
+  nav a::after{
+    content:""; position:absolute; bottom:0; left:0; width:0%; height:1px;
+    background:var(--brass-light); transition:width 0.3s cubic-bezier(.16,1,.3,1);
+  }
+  nav a:hover, nav a.active{color:var(--brass-light);}
+  nav a:hover::after, nav a.active::after{width:100%;}
+
+  .nav-actions{display:flex; align-items:center; gap:1.2rem;}
+  .nav-cta{
+    padding:0.55rem 1.1rem; border:1px solid var(--brass-light); color:var(--brass-light);
+    font-size:0.7rem; font-family:'IBM Plex Mono',monospace; text-transform:uppercase; letter-spacing:0.06em;
+    transition:all 0.3s ease; border-radius:2px; background:rgba(201, 164, 101, 0.05);
+  }
+  .nav-cta:hover{background:var(--brass-light); color:var(--charcoal); font-weight:600;}
+
+  /* Mobile Nav Button */
+  .mobile-toggle{
+    display:none; flex-direction:column; justify-content:center; gap:5px;
+    width:32px; height:32px; background:transparent; border:none; cursor:pointer; z-index:1010;
+  }
+  .mobile-toggle span{
+    display:block; width:100%; height:2px; background:var(--plaster);
+    transition:transform 0.3s ease, opacity 0.3s ease; transform-origin:center;
+  }
+  .mobile-toggle.is-active span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .mobile-toggle.is-active span:nth-child(2){opacity:0;}
+  .mobile-toggle.is-active span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  /* Mobile Drawer Overlay */
+  .mobile-menu{
+    position:fixed; inset:0; z-index:2005; background:var(--charcoal-dark);
+    display:flex; flex-direction:column; justify-content:center; padding:3rem 8vw;
+    transform:translateY(-100%); transition:transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  .mobile-menu.is-active{transform:translateY(0);}
+  .mobile-menu-header{
+    position:absolute; top:1.4rem; left:6vw; right:6vw;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .mobile-close{
+    background:none; border:1px solid var(--brass-light); color:var(--brass-light);
+    width:38px; height:38px; border-radius:50%; font-size:1.5rem; display:flex;
+    align-items:center; justify-content:center; cursor:pointer; line-height:1;
+    transition:all 0.3s ease;
+  }
+  .mobile-close:hover{
+    background:var(--brass-light); color:var(--charcoal-dark);
+  }
+  .mobile-menu ul{list-style:none; display:flex; flex-direction:column; gap:1.8rem;}
+  .mobile-menu a{
+    font-family:'Fraunces',serif; font-size:2rem; color:var(--plaster); text-decoration:none;
+  }
+  .mobile-menu a:hover{color:var(--brass-light);}
+  .mobile-menu-meta{margin-top:3rem; padding-top:2rem; border-top:1px solid var(--line-dark); color:rgba(237,230,217,0.6); font-size:0.8rem;}
+
+  @media (max-width:860px){
+    nav ul{display:none;}
+    .mobile-toggle{display:flex;}
+  }
+
+  /* ---------- HERO SECTION ---------- */
+  .hero{
+    position:relative; min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center;
+    background:var(--charcoal-dark);
+    overflow:hidden; padding:120px 0 4rem;
+  }
+  .hero-img{
+    position:absolute; inset:0; opacity:0.55;
+  }
+  .hero-img img{ transform:scale(1.12); object-fit:cover; width:100%; height:100%; }
+  .hero-gradient{
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(19,16,12,0.35) 0%, rgba(19,16,12,0.7) 55%, rgba(19,16,12,0.98) 100%);
+  }
+  .hero-inner{
+    position:relative; z-index:2; padding:0 6vw;
+    color:var(--plaster);
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.2fr 1fr; gap:5vw; align-items:end;
+  }
+  @media (max-width:920px){
+    .hero-grid{grid-template-columns:1fr; gap:2rem;}
+  }
+  .hero-eyebrow{
+    font-size:0.75rem; color:var(--brass-light); margin-bottom:1.2rem;
+    display:flex; align-items:center; gap:0.8rem; flex-wrap:wrap;
+  }
+  .hero-eyebrow .pulse-dot{
+    width:8px; height:8px; background:var(--olive-light); border-radius:50%;
+    display:inline-block; box-shadow:0 0 10px var(--olive-light); animation:pulse 2s infinite;
+  }
+  @keyframes pulse{ 0%, 100%{opacity:1; transform:scale(1);} 50%{opacity:0.4; transform:scale(0.85);} }
+  
+  .hero h1{
+    font-size:clamp(2.2rem, 5.2vw, 4.8rem);
+    font-weight:450; line-height:1.08; letter-spacing:-0.015em;
+    max-width:16ch; margin-bottom:0.4rem;
+  }
+  .hero h1 .line{display:block; overflow:hidden; padding-bottom:4px;}
+  .hero h1 span{display:inline-block; transform:translateY(110%);}
+  .hero h1 em{font-style:italic; font-weight:400; color:var(--brass-light);}
+  
+  .hero-sub{
+    margin-top:1.4rem; max-width:44ch; font-size:1.02rem; font-weight:300;
+    color:rgba(237,230,217,0.85); line-height:1.7;
+    opacity:0; transform:translateY(16px);
+  }
+  .hero-actions{
+    display:flex; gap:1.2rem; margin-top:2rem; flex-wrap:wrap; opacity:0; transform:translateY(16px);
+  }
+  .btn-primary{
+    padding:1rem 2rem; background:var(--brass); color:var(--charcoal-dark);
+    font-family:'IBM Plex Mono',monospace; font-size:0.76rem; letter-spacing:0.06em; text-transform:uppercase;
+    font-weight:600; border:1px solid var(--brass); transition:all 0.35s cubic-bezier(.16,1,.3,1);
+    display:inline-flex; align-items:center; gap:0.6rem;
+  }
+  .btn-primary:hover{background:var(--brass-light); border-color:var(--brass-light); transform:translateY(-2px); box-shadow:0 10px 25px rgba(201, 164, 101, 0.25);}
+  
+  .btn-outline{
+    padding:1rem 2rem; background:transparent; color:var(--plaster);
+    font-family:'IBM Plex Mono',monospace; font-size:0.76rem; letter-spacing:0.06em; text-transform:uppercase;
+    border:1px solid rgba(237,230,217,0.3); transition:all 0.35s cubic-bezier(.16,1,.3,1);
+    display:inline-flex; align-items:center; gap:0.6rem;
+  }
+  .btn-outline:hover{border-color:var(--brass-light); color:var(--brass-light); background:rgba(201, 164, 101, 0.08);}
+
+  .hero-meta{
+    display:flex; gap:2.5rem; margin-top:2.5rem; padding-top:1.5rem; border-top:1px solid rgba(237,230,217,0.12);
+    font-size:0.75rem; color:rgba(237,230,217,0.6); opacity:0; flex-wrap:wrap;
+  }
+
+  .scroll-cue{
+    position:absolute; right:6vw; bottom:2.6rem; z-index:2;
+    writing-mode:vertical-rl; color:rgba(237,230,217,0.5);
+    font-size:0.7rem; display:flex; align-items:center; gap:0.7rem;
+  }
+  .scroll-cue .stem{width:1px; height:52px; background:rgba(237,230,217,0.35); position:relative; overflow:hidden;}
+  .scroll-cue .stem::after{content:"";position:absolute; top:-100%; left:0; width:100%; height:100%; background:var(--brass-light); animation:cue 2.2s ease-in-out infinite;}
+  @keyframes cue{ 0%{top:-100%;} 60%{top:100%;} 100%{top:100%;} }
+
+  /* ---------- SECTION SHARED STYLES ---------- */
+  section{position:relative;}
+  .section-pad{padding:8.5rem 0;}
+  .eyebrow{
+    font-size:0.74rem; color:var(--rust); margin-bottom:1.2rem;
+    display:flex; align-items:center; gap:0.75rem;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--rust);display:inline-block;}
+  .h2{
+    font-family:'Fraunces',serif; font-weight:450; font-size:clamp(2.1rem,4.2vw,3.4rem);
+    line-height:1.06; letter-spacing:-0.015em; max-width:17ch;
+  }
+  .h2 em{font-style:italic; font-weight:400; color:var(--rust);}
+
+  /* ---------- STATS BAR ---------- */
+  .stats-bar{
+    background:var(--charcoal-2); color:var(--plaster);
+    border-top:1px solid var(--line-dark); border-bottom:1px solid var(--line-dark);
+    padding:3.5rem 0;
+  }
+  .stats-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:2rem;}
+  .stat-item{padding-left:1.5rem; border-left:2px solid var(--brass);}
+  .stat-num{font-family:'Fraunces',serif; font-size:2.8rem; font-weight:500; color:var(--brass-light); line-height:1;}
+  .stat-label{font-size:0.82rem; color:rgba(237,230,217,0.65); margin-top:0.6rem; font-weight:300;}
+  @media (max-width:860px){ .stats-grid{grid-template-columns:repeat(2,1fr); gap:2.5rem;} }
+  @media (max-width:480px){ .stats-grid{grid-template-columns:1fr;} }
+
+  /* ---------- PHILOSOPHY ---------- */
+  .philosophy{background:var(--plaster);}
+  .phil-grid{display:grid; grid-template-columns:1.1fr 1fr; gap:5vw; align-items:start;}
+  .phil-quote{
+    font-family:'Fraunces',serif; font-style:italic; font-weight:400;
+    font-size:clamp(1.5rem,2.6vw,2.2rem); line-height:1.38; color:var(--ink);
+    border-left:3px solid var(--brass); padding-left:1.8rem; margin-top:2.2rem;
+  }
+  .phil-body p{font-size:1.02rem; line-height:1.85; color:rgba(42,36,25,0.8); margin-top:1.4rem; font-weight:300;}
+  .phil-body p:first-child{margin-top:0;}
+  
+  .mantle-card{
+    margin-top:2.4rem; padding:1.8rem; background:rgba(42,36,25,0.04); border:1px solid var(--line);
+    display:flex; gap:1.4rem; align-items:center;
+  }
+  .mantle-card .icon{
+    font-family:'Fraunces',serif; font-size:2rem; color:var(--rust); font-style:italic; line-height:1;
+  }
+  .mantle-card p{font-size:0.88rem; color:var(--ink); line-height:1.6;}
+  @media (max-width:860px){ .phil-grid{grid-template-columns:1fr;} }
+
+  /* ---------- SERVICES ---------- */
+  .services{background:var(--charcoal); color:var(--plaster);}
+  .services .eyebrow{color:var(--brass-light);}
+  .services .eyebrow::before{background:var(--brass-light);}
+  .services .h2{color:var(--plaster);}
+  .services .h2 em{color:var(--brass-light);}
+  .service-list{margin-top:4rem; border-top:1px solid var(--line-dark);}
+  .service-row{
+    display:grid; grid-template-columns:5rem 1.3fr 1.7fr 2rem;
+    gap:2.5rem; padding:2.6rem 0; border-bottom:1px solid var(--line-dark);
+    align-items:center; transition:background 0.3s ease;
+  }
+  .service-row:hover{background:rgba(237,230,217,0.02);}
+  .service-row .mono{color:var(--brass-light); font-size:0.76rem;}
+  .service-row h3{font-family:'Fraunces',serif; font-weight:450; font-size:1.65rem; color:var(--plaster);}
+  .service-row p{font-size:0.95rem; color:rgba(237,230,217,0.68); line-height:1.7; font-weight:300;}
+  .service-arrow{color:var(--brass-light); font-size:1.2rem; transition:transform 0.3s ease;}
+  .service-row:hover .service-arrow{transform:translateX(6px);}
+  @media (max-width:860px){ .service-row{grid-template-columns:1fr; gap:0.8rem;} .service-arrow{display:none;} }
+
+  /* ---------- WORK / DRAPE GALLERY WITH FILTERS & MODAL ---------- */
+  .work{background:var(--plaster);}
+  .work-head{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:2rem;}
+  
+  .filter-tabs{display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:1rem;}
+  .filter-btn{
+    padding:0.5rem 1.1rem; border:1px solid var(--line); background:transparent;
+    font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.04em;
+    cursor:pointer; transition:all 0.3s ease; color:var(--ink);
+  }
+  .filter-btn.active, .filter-btn:hover{
+    background:var(--ink); color:var(--plaster); border-color:var(--ink);
+  }
+
+  .drape-track{margin-top:4rem; display:flex; flex-direction:column; gap:6vh;}
+  .drape-item{
+    position:relative; display:grid; grid-template-columns:1.1fr 1fr; gap:4vw; align-items:center;
+    transition:opacity 0.4s ease, transform 0.4s ease;
+  }
+  .drape-item.hidden{display:none;}
+  .drape-item:nth-child(even){grid-template-columns:1fr 1.1fr;}
+  .drape-item:nth-child(even) .drape-media{order:2;}
+  
+  .drape-media{
+    position:relative; aspect-ratio:4/3; overflow:hidden; background:var(--charcoal-dark);
+    clip-path:polygon(0 0,100% 0,100% 100%,0 100%); cursor:pointer;
+    border-radius:2px; box-shadow:0 15px 35px rgba(0,0,0,0.12);
+  }
+  .drape-media img{transform:scale(1.12); transition:transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);}
+  .drape-media:hover img{transform:scale(1.03);}
+  .drape-media .drape-fold{
+    position:absolute; inset:0; background:linear-gradient(135deg, var(--brass) 0%, var(--olive) 100%);
+    transform-origin:left top; pointer-events:none;
+  }
+  .drape-overlay-badge{
+    position:absolute; bottom:1.2rem; right:1.2rem; background:rgba(27,23,18,0.85); color:var(--brass-light);
+    backdrop-filter:blur(10px); padding:0.4rem 0.9rem; font-size:0.68rem; font-family:'IBM Plex Mono',monospace;
+    border:1px solid rgba(201,164,101,0.3); opacity:0; transition:opacity 0.3s ease;
+  }
+  .drape-media:hover .drape-overlay-badge{opacity:1;}
+
+  .drape-num{font-size:0.74rem; color:var(--rust); margin-bottom:0.8rem;}
+  .drape-title{font-family:'Fraunces',serif; font-weight:450; font-size:clamp(1.7rem,2.8vw,2.5rem); line-height:1.15; cursor:pointer;}
+  .drape-title:hover{color:var(--rust);}
+  .drape-desc{margin-top:1rem; font-size:0.98rem; color:rgba(42,36,25,0.78); line-height:1.75; max-width:40ch; font-weight:300;}
+  .drape-tags{display:flex; gap:0.6rem; margin-top:1.6rem; flex-wrap:wrap;}
+  .drape-tags span{font-size:0.68rem; padding:0.4rem 0.8rem; border:1px solid var(--line); color:var(--ink); font-family:'IBM Plex Mono',monospace; letter-spacing:0.04em;}
+  
+  .drape-action{
+    margin-top:2rem; display:inline-flex; align-items:center; gap:0.6rem;
+    font-family:'IBM Plex Mono',monospace; font-size:0.74rem; text-transform:uppercase; letter-spacing:0.06em;
+    color:var(--rust); font-weight:500; cursor:pointer; background:none; border:none;
+  }
+  .drape-action span{transition:transform 0.3s ease;}
+  .drape-action:hover span{transform:translateX(5px);}
+
+  @media (max-width:860px){
+    .drape-item, .drape-item:nth-child(even){grid-template-columns:1fr;}
+    .drape-item:nth-child(even) .drape-media{order:0;}
+  }
+
+  /* ---------- TACTILE MATERIALS EXPLORER (NEW LUXURY FEATURE) ---------- */
+  .materials{background:var(--charcoal-dark); color:var(--plaster);}
+  .materials .eyebrow{color:var(--brass-light);}
+  .materials .eyebrow::before{background:var(--brass-light);}
+  .materials .h2{color:var(--plaster);}
+  .materials .h2 em{color:var(--brass-light);}
+  
+  .materials-grid{
+    margin-top:4rem; display:grid; grid-template-columns:repeat(5,1fr); gap:1.2rem;
+  }
+  .material-card{
+    background:var(--charcoal-2); border:1px solid var(--line-dark); padding:1.8rem 1.4rem;
+    transition:all 0.4s cubic-bezier(0.16,1,0.3,1); position:relative; cursor:pointer; overflow:hidden;
+  }
+  .material-card:hover{
+    border-color:var(--brass-light); transform:translateY(-6px); box-shadow:0 12px 30px rgba(0,0,0,0.4);
+  }
+  .material-num{font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:var(--brass-light); margin-bottom:1.4rem;}
+  .material-name{font-family:'Fraunces',serif; font-size:1.3rem; margin-bottom:0.6rem; color:var(--plaster);}
+  .material-spec{font-size:0.82rem; color:rgba(237,230,217,0.6); line-height:1.6; font-weight:300;}
+  .material-tag{
+    margin-top:1.4rem; display:inline-block; font-size:0.65rem; font-family:'IBM Plex Mono',monospace;
+    padding:0.3rem 0.6rem; background:rgba(201,164,101,0.1); color:var(--brass-light); border:1px solid rgba(201,164,101,0.2);
+  }
+  @media (max-width:1100px){ .materials-grid{grid-template-columns:repeat(3,1fr);} }
+  @media (max-width:700px){ .materials-grid{grid-template-columns:1fr;} }
+
+  /* ---------- PROCESS ---------- */
+  .process{background:var(--charcoal); color:var(--plaster);}
+  .process .eyebrow{color:var(--brass-light);}
+  .process .eyebrow::before{background:var(--brass-light);}
+  .process .h2{color:var(--plaster);}
+  .process .h2 em{color:var(--brass-light);}
+  .process-grid{margin-top:4.5rem; display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line-dark);}
+  .process-cell{background:var(--charcoal); padding:3rem 2.4rem; transition:background 0.3s ease;}
+  .process-cell:hover{background:var(--charcoal-2);}
+  .process-cell .num{font-family:'Fraunces',serif; font-style:italic; font-size:2.8rem; color:var(--brass-light);}
+  .process-cell h3{font-family:'Fraunces',serif; font-weight:450; font-size:1.4rem; margin-top:1.2rem;}
+  .process-cell p{margin-top:1rem; font-size:0.92rem; color:rgba(237,230,217,0.65); line-height:1.75; font-weight:300;}
+  @media (max-width:800px){ .process-grid{grid-template-columns:1fr;} }
+
+  /* ---------- INTERACTIVE PROJECT ESTIMATOR (NEW LUXURY FEATURE) ---------- */
+  .estimator{background:var(--plaster); border-top:1px solid var(--line);}
+  .estimator-card{
+    background:var(--charcoal-dark); color:var(--plaster); padding:3.8rem;
+    margin-top:3rem; border:1px solid var(--glass-border); position:relative; box-shadow:0 20px 50px rgba(0,0,0,0.15);
+  }
+  .est-steps{display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; margin-top:2.5rem;}
+  .est-group label{display:block; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:var(--brass-light); margin-bottom:0.8rem; text-transform:uppercase;}
+  .est-select{
+    width:100%; padding:0.9rem 1.1rem; background:var(--charcoal-2); color:var(--plaster);
+    border:1px solid var(--line-dark); font-family:'Manrope',sans-serif; font-size:0.92rem;
+    outline:none; cursor:pointer; transition:border-color 0.3s;
+  }
+  .est-select:focus{border-color:var(--brass-light);}
+  .est-result{
+    margin-top:3rem; padding:2rem; background:rgba(201,164,101,0.06); border:1px solid rgba(201,164,101,0.2);
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.5rem;
+  }
+  .est-result-info h4{font-family:'Fraunces',serif; font-size:1.3rem; color:var(--plaster);}
+  .est-result-info p{font-size:0.86rem; color:rgba(237,230,217,0.7); margin-top:0.4rem;}
+  @media (max-width:860px){
+    .estimator-card{padding:2rem;}
+    .est-steps{grid-template-columns:1fr;}
+  }
+
+  /* ---------- TESTIMONIAL ---------- */
+  .testimonial{background:var(--plaster-2);}
+  .testimonial .wrap{padding:8rem 6vw; text-align:center;}
+  .testimonial blockquote{
+    font-family:'Fraunces',serif; font-style:italic; font-weight:400;
+    font-size:clamp(1.5rem,3.2vw,2.5rem); line-height:1.38; max-width:28ch; margin:0 auto; color:var(--ink);
+  }
+  .testimonial cite{display:block; margin-top:2.2rem; font-style:normal; font-size:0.8rem; color:var(--rust); font-family:'IBM Plex Mono',monospace; letter-spacing:0.05em;}
+
+  /* ---------- FAQ ACCORDION ---------- */
+  .faq{background:var(--charcoal); color:var(--plaster);}
+  .faq .eyebrow{color:var(--brass-light);}
+  .faq .eyebrow::before{background:var(--brass-light);}
+  .faq .h2{color:var(--plaster);}
+  .faq .h2 em{color:var(--brass-light);}
+  .faq-list{margin-top:3.5rem; border-top:1px solid var(--line-dark);}
+  .faq-item{border-bottom:1px solid var(--line-dark);}
+  .faq-trigger{
+    width:100%; padding:1.8rem 0; background:none; border:none; color:var(--plaster);
+    font-family:'Fraunces',serif; font-size:1.35rem; font-weight:450; text-align:left;
+    display:flex; justify-content:space-between; align-items:center; cursor:pointer;
+  }
+  .faq-icon{font-size:1.4rem; color:var(--brass-light); transition:transform 0.3s ease;}
+  .faq-item.is-open .faq-icon{transform:rotate(45deg);}
+  .faq-content{
+    max-height:0; overflow:hidden; transition:max-height 0.4s cubic-bezier(0,1,0,1);
+    font-size:0.95rem; color:rgba(237,230,217,0.7); line-height:1.75; font-weight:300;
+  }
+  .faq-content p{padding-bottom:1.8rem;}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--charcoal-dark); color:var(--plaster);}
+  .contact-grid{display:grid; grid-template-columns:1.2fr 1fr; gap:5vw; align-items:start;}
+  .contact .h2{color:var(--plaster);}
+  .contact .h2 em{color:var(--brass-light);}
+  .contact-lead{margin-top:1.4rem; max-width:38ch; color:rgba(237,230,217,0.7); font-weight:300; line-height:1.75;}
+  
+  .contact-form{margin-top:2.5rem; display:flex; flex-direction:column; gap:1.2rem;}
+  .form-group input, .form-group textarea{
+    width:100%; padding:1rem 1.2rem; background:var(--charcoal-2); border:1px solid var(--line-dark);
+    color:var(--plaster); font-family:'Manrope',sans-serif; font-size:0.92rem; outline:none; transition:border-color 0.3s;
+  }
+  .form-group input:focus, .form-group textarea:focus{border-color:var(--brass-light);}
+  
+  .cta-btn{
+    display:inline-flex; align-items:center; gap:0.9rem; margin-top:1.4rem;
+    padding:1.1rem 2rem; border:1px solid var(--brass-light); color:var(--plaster);
+    font-family:'IBM Plex Mono',monospace; font-size:0.78rem; letter-spacing:0.06em; text-transform:uppercase;
+    position:relative; overflow:hidden; cursor:pointer; background:none;
+  }
+  .cta-btn span.fill{
+    position:absolute; inset:0; background:var(--brass-light); transform:translateX(-101%);
+    transition:transform 0.45s cubic-bezier(.65,0,.35,1); z-index:0;
+  }
+  .cta-btn:hover span.fill{transform:translateX(0);}
+  .cta-btn span.label{position:relative; z-index:1; transition:color 0.45s;}
+  .cta-btn:hover span.label{color:var(--charcoal-dark);}
+
+  .contact-info{border-top:1px solid var(--line-dark); padding-top:2rem;}
+  .contact-info dl{display:flex; flex-direction:column; gap:1.6rem;}
+  .contact-info dt{font-size:0.7rem; color:rgba(237,230,217,0.45); font-family:'IBM Plex Mono',monospace; letter-spacing:0.06em; text-transform:uppercase;}
+  .contact-info dd{font-family:'Fraunces',serif; font-size:1.25rem; margin-top:0.35rem;}
+  .contact-info a:hover{color:var(--brass-light);}
+
+  .whatsapp-link{
+    display:inline-flex; align-items:center; gap:0.6rem; color:#25D366; margin-top:1.2rem;
+    font-family:'IBM Plex Mono',monospace; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.05em;
+  }
+
+  @media (max-width:860px){ .contact-grid{grid-template-columns:1fr; gap:3.5rem;} }
+
+  footer{
+    background:var(--charcoal-dark); color:rgba(237,230,217,0.45);
+    border-top:1px solid var(--line-dark);
+    padding:2.2rem 6vw; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;
+    font-size:0.74rem; font-family:'IBM Plex Mono',monospace; letter-spacing:0.04em;
+  }
+  .back-to-top{cursor:pointer; color:var(--brass-light); transition:opacity 0.3s;}
+  .back-to-top:hover{opacity:0.7;}
+
+  /* ---------- PROJECT MODAL Showcase ---------- */
+  .modal{
+    position:fixed; inset:0; z-index:2000; background:rgba(15,12,9,0.92);
+    backdrop-filter:blur(25px); display:flex; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none; transition:opacity 0.4s ease; padding:4vw;
+  }
+  .modal.is-open{opacity:1; pointer-events:auto;}
+  .modal-container{
+    background:var(--charcoal-dark); color:var(--plaster); border:1px solid var(--brass-glow);
+    max-width:1000px; width:100%; max-height:88vh; overflow-y:auto; position:relative;
+    padding:3.5rem; display:grid; grid-template-columns:1.2fr 1fr; gap:3rem;
+    box-shadow:0 25px 60px rgba(0,0,0,0.6);
+  }
+  .modal-close{
+    position:absolute; top:1.5rem; right:1.5rem; background:none; border:none;
+    color:var(--plaster); font-size:1.8rem; cursor:pointer; line-height:1; opacity:0.7; transition:opacity 0.3s;
+  }
+  .modal-close:hover{opacity:1; color:var(--brass-light);}
+  .modal-media{aspect-ratio:4/3; background:var(--charcoal-2); overflow:hidden; border-radius:2px;}
+  .modal-title{font-family:'Fraunces',serif; font-size:2rem; color:var(--plaster); margin-bottom:0.8rem;}
+  .modal-specs{margin-top:1.5rem; display:flex; flex-direction:column; gap:0.8rem; font-size:0.85rem; color:rgba(237,230,217,0.7);}
+  .modal-specs strong{color:var(--brass-light); font-family:'IBM Plex Mono',monospace; font-weight:400; font-size:0.75rem;}
+
+  @media (max-width:800px){
+    .modal-container{grid-template-columns:1fr; padding:2rem; max-height:92vh;}
+  }
+</style>
+</head>
+<body>
+
+<!-- FIXED HEADER NAVBAR (CLEAN GLASSMORPHIC — NO CLASHING) -->
+<header id="site-header">
+  <a href="#" class="logo">PALLIUM <em>Interiors &amp; Designs</em></a>
+  <nav>
+    <ul>
+      <li><a href="#philosophy">Philosophy</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#materials">Materials</a></li>
+      <li><a href="#estimator">Estimator</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="nav-actions">
+    <a href="#contact" class="nav-cta">Book Walk-Through</a>
+    <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- MOBILE NAVIGATION DRAWER -->
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu-header">
+    <div class="logo">PALLIUM <em>Interiors</em></div>
+    <button class="mobile-close" id="mobile-close" aria-label="Close Mobile Menu">&times;</button>
+  </div>
+  <ul>
+    <li><a href="#philosophy" class="mobile-link">Philosophy</a></li>
+    <li><a href="#services" class="mobile-link">Services</a></li>
+    <li><a href="#work" class="mobile-link">Selected Work</a></li>
+    <li><a href="#materials" class="mobile-link">Tactile Materials</a></li>
+    <li><a href="#estimator" class="mobile-link">Project Estimator</a></li>
+    <li><a href="#faq" class="mobile-link">FAQ</a></li>
+    <li><a href="#contact" class="mobile-link">Contact Studio</a></li>
+  </ul>
+  <div class="mobile-menu-meta mono">
+    <p>Studio: Ojodu Berger, Lagos</p>
+    <p style="margin-top:0.4rem; color:var(--brass-light);">Direct: 0704 682 4994</p>
+  </div>
+</div>
+
+<!-- HERO SECTION WITH LOCAL HERO ASSET -->
+<section class="hero" id="hero">
+  <div class="hero-img">
+    <img src="assets/hero_interior.png" alt="Pallium Interiors Luxury Living Room Design Lagos">
+  </div>
+  <div class="hero-gradient"></div>
+  <div class="hero-inner">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow mono">
+          <span class="pulse-dot"></span>
+          Ojodu Berger, Lagos &mdash; Now Accepting Q3/Q4 Commissions
+        </div>
+        <h1 class="serif">
+          <span class="line"><span>Interiors,</span></span>
+          <span class="line"><span><em>draped</em> in</span></span>
+          <span class="line"><span>intention.</span></span>
+        </h1>
+      </div>
+      <div>
+        <p class="hero-sub">Pallium designs residences and commercial spaces in Lagos that hold their shape long after trends change &mdash; considered, tactile, unmistakably yours.</p>
+        
+        <div class="hero-actions">
+          <a href="#work" class="btn-primary">Explore Selected Work &rarr;</a>
+          <a href="#estimator" class="btn-outline">Estimate Project Scope</a>
+        </div>
+
+        <div class="hero-meta mono">
+          <span>Est. Lagos, Nigeria</span>
+          <span>Residential &amp; Commercial</span>
+          <span>Studio: 0704 682 4994</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue mono"><span class="stem"></span>SCROLL</div>
+</section>
+
+<!-- STUDIO NUMBERS / STATS BAR -->
+<section class="stats-bar">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-num">45+</div>
+        <div class="stat-label">Tailored Spaces Completed in Lagos &amp; West Africa</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">On-Time Turnkey Handover Guarantee</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">01</div>
+        <div class="stat-label">Dedicated Lead Designer from Brief to Final Styling</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">8+</div>
+        <div class="stat-label">Years Crafting Bespoke Residential &amp; Commercial Architecture</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY SECTION -->
+<section class="philosophy section-pad" id="philosophy">
+  <div class="wrap">
+    <div class="eyebrow mono">Philosophy</div>
+    <div class="phil-grid">
+      <div>
+        <h2 class="h2">A space should <em>fit</em> the life lived inside it, not the other way around.</h2>
+        <p class="phil-quote">"We don't decorate rooms. We tailor them &mdash; the way a good cloak is cut to the shoulders it will actually sit on."</p>
+      </div>
+      <div class="phil-body">
+        <p>Pallium takes its name from the mantle &mdash; a single layered garment that adapts seamlessly to whoever wears it. That is the standard we hold every project to: interiors that drape naturally over how a family gathers, how a team works, how a guest is received.</p>
+        <p>Every commission starts with the site itself &mdash; its natural light, its architectural bones, its spatial constraints &mdash; and builds outward from there. No moodboard arrives before the walkthrough.</p>
+
+        <div class="mantle-card">
+          <div class="icon">&ldquo;</div>
+          <p><strong>The Pallium Standard:</strong> Zero catalogue copy-pasting. Every piece of joinery, texture pairing, and floor plan flow is custom-scaled for Lagos living.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="services section-pad" id="services">
+  <div class="wrap">
+    <div class="eyebrow mono">What We Do</div>
+    <h2 class="h2">Four disciplines, <em>one</em> dedicated studio.</h2>
+    <div class="service-list">
+      <div class="service-row">
+        <div class="mono">01</div>
+        <h3 class="serif">Residential Interiors</h3>
+        <p>Full-home and luxury private room design &mdash; from spatial planning and bespoke material palettes to final turnkey handover.</p>
+        <div class="service-arrow">&rarr;</div>
+      </div>
+      <div class="service-row">
+        <div class="mono">02</div>
+        <h3 class="serif">Commercial &amp; Hospitality</h3>
+        <p>Offices, showrooms, and hospitality suites designed to hold up under daily use while conveying immediate brand authority.</p>
+        <div class="service-arrow">&rarr;</div>
+      </div>
+      <div class="service-row">
+        <div class="mono">03</div>
+        <h3 class="serif">Space Flow Architecture</h3>
+        <p>Layout and circulation studies for complex floor plans &mdash; resolving light and spatial bottlenecks before a finish is specified.</p>
+        <div class="service-arrow">&rarr;</div>
+      </div>
+      <div class="service-row">
+        <div class="mono">04</div>
+        <h3 class="serif">Bespoke Furniture &amp; Joinery</h3>
+        <p>Custom woodwork, patinated metal fabrication, and procurement &mdash; single point of contact from sketch to installation.</p>
+        <div class="service-arrow">&rarr;</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SELECTED WORK / DRAPE GALLERY WITH FILTER TABS & INTERACTIVE MODAL -->
+<section class="work section-pad" id="work">
+  <div class="wrap">
+    <div class="work-head">
+      <div>
+        <div class="eyebrow mono">Selected Work</div>
+        <h2 class="h2">Recent rooms, <em>unfolded</em>.</h2>
+      </div>
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="residential">Residential</button>
+        <button class="filter-btn" data-filter="commercial">Commercial</button>
+        <button class="filter-btn" data-filter="joinery">Joinery</button>
+      </div>
+    </div>
+
+    <div class="drape-track">
+
+      <!-- PROJECT 01 -->
+      <div class="drape-item" data-category="residential">
+        <div class="drape-media" onclick="openProjectModal('The Ojodu Residence', 'Residential', 'assets/hero_interior.png', 'A complete living-and-dining reconfiguration built around an existing terrazzo floor. Preserved raw structural elements combined with smoked teak and warm brass accents to establish a grounded, serene atmosphere.')">
+          <div class="drape-fold"></div>
+          <img src="assets/hero_interior.png" alt="The Ojodu Residence by Pallium Interiors">
+          <div class="drape-overlay-badge">CLICK TO VIEW SPECIFICATION</div>
+        </div>
+        <div>
+          <div class="drape-num mono">Project 01</div>
+          <div class="drape-title serif" onclick="openProjectModal('The Ojodu Residence', 'Residential', 'assets/hero_interior.png', 'A complete living-and-dining reconfiguration built around an existing terrazzo floor. Preserved raw structural elements combined with smoked teak and warm brass accents.')">The Ojodu Residence</div>
+          <p class="drape-desc">A full living-and-dining reconfiguration built around an existing terrazzo floor &mdash; kept, not replaced. Features custom fluted cabinetry and soft linen draping.</p>
+          <div class="drape-tags"><span>Residential</span><span>Ojodu Berger</span><span>2025</span></div>
+          <button class="drape-action" onclick="openProjectModal('The Ojodu Residence', 'Residential', 'assets/hero_interior.png', 'A complete living-and-dining reconfiguration built around an existing terrazzo floor. Preserved raw structural elements combined with smoked teak and warm brass accents.')">
+            Explore Project Details <span>&rarr;</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- PROJECT 02 -->
+      <div class="drape-item" data-category="commercial">
+        <div class="drape-media" onclick="openProjectModal('Berger Show Suite', 'Commercial', 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80', 'A developer show suite engineered to sell three units off the strength of one immersive space. Designed with monolithic stone features and bespoke lighting.')">
+          <div class="drape-fold"></div>
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80" alt="Berger Show Suite">
+          <div class="drape-overlay-badge">CLICK TO VIEW SPECIFICATION</div>
+        </div>
+        <div>
+          <div class="drape-num mono">Project 02</div>
+          <div class="drape-title serif" onclick="openProjectModal('Berger Show Suite', 'Commercial', 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80', 'A developer show suite engineered to sell three units off the strength of one immersive space.')">Berger Show Suite</div>
+          <p class="drape-desc">A developer show unit dressed to sell three units off the strength of one room. Incorporates low-slung Italian furniture and warm ambient linear cove lighting.</p>
+          <div class="drape-tags"><span>Commercial</span><span>Show Home</span><span>2024</span></div>
+          <button class="drape-action" onclick="openProjectModal('Berger Show Suite', 'Commercial', 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80', 'A developer show suite engineered to sell three units off the strength of one immersive space.')">
+            Explore Project Details <span>&rarr;</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- PROJECT 03 -->
+      <div class="drape-item" data-category="joinery">
+        <div class="drape-media" onclick="openProjectModal('Lakowe Private Study', 'Joinery', 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=80', 'A private executive study carved from unused architectural circulation space. Features built-in reclaimed timber shelving and integrated acoustic leather wrapping.')">
+          <div class="drape-fold"></div>
+          <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=80" alt="Lakowe Private Study">
+          <div class="drape-overlay-badge">CLICK TO VIEW SPECIFICATION</div>
+        </div>
+        <div>
+          <div class="drape-num mono">Project 03</div>
+          <div class="drape-title serif" onclick="openProjectModal('Lakowe Private Study', 'Joinery', 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=80', 'A private executive study carved from unused architectural circulation space.')">Lakowe Private Study</div>
+          <p class="drape-desc">A working executive study carved from unused circulation space, finished in reclaimed Nigerian teak timber, brushed brass fittings, and textured clay walls.</p>
+          <div class="drape-tags"><span>Residential</span><span>Bespoke Joinery</span><span>2024</span></div>
+          <button class="drape-action" onclick="openProjectModal('Lakowe Private Study', 'Joinery', 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=80', 'A private executive study carved from unused architectural circulation space.')">
+            Explore Project Details <span>&rarr;</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- PROJECT 04 -->
+      <div class="drape-item" data-category="residential">
+        <div class="drape-media" onclick="openProjectModal('Ikoyi Waterfront Penthouse', 'Residential', 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80', 'An open-concept penthouse lounge featuring panoramic lagoon views, low-profile custom sofas, and raw brushed travertine tabletops.')">
+          <div class="drape-fold"></div>
+          <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80" alt="Ikoyi Waterfront Penthouse">
+          <div class="drape-overlay-badge">CLICK TO VIEW SPECIFICATION</div>
+        </div>
+        <div>
+          <div class="drape-num mono">Project 04</div>
+          <div class="drape-title serif" onclick="openProjectModal('Ikoyi Waterfront Penthouse', 'Residential', 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80', 'An open-concept penthouse lounge featuring panoramic views.')">Ikoyi Waterfront Penthouse</div>
+          <p class="drape-desc">An open penthouse reception area balancing floor-to-ceiling harbor views with intimate tactile sitting nooks, neutral bouclé fabrics, and honed stone.</p>
+          <div class="drape-tags"><span>Residential</span><span>Ikoyi</span><span>2025</span></div>
+          <button class="drape-action" onclick="openProjectModal('Ikoyi Waterfront Penthouse', 'Residential', 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80', 'An open-concept penthouse lounge featuring panoramic views.')">
+            Explore Project Details <span>&rarr;</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TACTILE FINISHES & MATERIAL EXPLORER -->
+<section class="materials section-pad" id="materials">
+  <div class="wrap">
+    <div class="eyebrow mono">Tactile Finishes</div>
+    <h2 class="h2">Signature materials, <em>curated</em> for longevity.</h2>
+    <p style="margin-top:1rem; color:rgba(237,230,217,0.7); max-width:48ch; font-weight:300;">We source honest, tactile materials that age with grace in tropical coastal climates rather than wearing out.</p>
+
+    <div class="materials-grid">
+      <div class="material-card">
+        <div class="material-num">01 / STONE</div>
+        <div class="material-name">Roman Travertine</div>
+        <p class="material-spec">Honed &amp; unfilled porous beige travertine stone with natural veining.</p>
+        <span class="material-tag">Living &amp; Vanities</span>
+      </div>
+
+      <div class="material-card">
+        <div class="material-num">02 / METAL</div>
+        <div class="material-name">Patinated Brass</div>
+        <p class="material-spec">Hand-rubbed architectural hardware and custom inlay channels.</p>
+        <span class="material-tag">Joinery &amp; Trims</span>
+      </div>
+
+      <div class="material-card">
+        <div class="material-num">03 / TIMBER</div>
+        <div class="material-name">Smoked Teak</div>
+        <p class="material-spec">Sustainably harvested West African hardwood with deep rich grain.</p>
+        <span class="material-tag">Wall Paneling</span>
+      </div>
+
+      <div class="material-card">
+        <div class="material-num">04 / GLASS</div>
+        <div class="material-name">Fluted Glass</div>
+        <p class="material-spec">Acoustic diffused glass partitions allowing natural light flow.</p>
+        <span class="material-tag">Space Dividers</span>
+      </div>
+
+      <div class="material-card">
+        <div class="material-num">05 / TEXTILE</div>
+        <div class="material-name">Linen &amp; Bouclé</div>
+        <p class="material-spec">Tactile, breathable natural upholstery textiles with high rub counts.</p>
+        <span class="material-tag">Bespoke Seating</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS SECTION -->
+<section class="process section-pad" id="process">
+  <div class="wrap">
+    <div class="eyebrow mono">How It Runs</div>
+    <h2 class="h2">Three stages, <em>no</em> guesswork.</h2>
+    <div class="process-grid">
+      <div class="process-cell">
+        <div class="num serif">01</div>
+        <h3 class="serif">Discover &amp; Walkthrough</h3>
+        <p>A comprehensive site walkthrough, brief evaluation, and realistic budget conversation before anything is drawn &mdash; usually conducted within 5 days.</p>
+      </div>
+      <div class="process-cell">
+        <div class="num serif">02</div>
+        <h3 class="serif">Design &amp; Materialization</h3>
+        <p>Detailed spatial layouts, custom joinery specs, and 3D visual walkthroughs presented for sign-off with built-in revision rounds.</p>
+      </div>
+      <div class="process-cell">
+        <div class="num serif">03</div>
+        <h3 class="serif">Execution &amp; Delivery</h3>
+        <p>Material procurement, trade supervision, custom furniture installation, and final styling through to turnkey handover &mdash; one contact throughout.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE PROJECT SCOPE ESTIMATOR -->
+<section class="estimator section-pad" id="estimator">
+  <div class="wrap">
+    <div class="eyebrow mono">Project Scope Estimator</div>
+    <h2 class="h2">Plan wetin your space <em>need</em>.</h2>
+    <p style="margin-top:0.8rem; color:rgba(42,36,25,0.7); max-width:48ch; font-weight:300;">Select your property type, the kind of interior design work you want, and when you wan start.</p>
+
+    <div class="estimator-card">
+      <div class="est-steps">
+        <div class="est-group">
+          <label>01 / Property &amp; Space Type</label>
+          <select class="est-select" id="est-space" onchange="calculateEstimate()">
+            <option value="duplex">Full Duplex / Detached House / Villa</option>
+            <option value="flat">2–4 Bedroom Flat / Apartment / Shortlet</option>
+            <option value="parlour-room">Single Room / Parlour &amp; Master Bedroom</option>
+            <option value="office-shop">Office Space, Retail Store, Lounge or Salon</option>
+          </select>
+        </div>
+
+        <div class="est-group">
+          <label>02 / Scope of Work</label>
+          <select class="est-select" id="est-scope" onchange="calculateEstimate()">
+            <option value="turnkey">Full Key-in-Hand Turnkey (POP, Lighting, Painting &amp; Furnishing)</option>
+            <option value="woodwork">Custom Joinery &amp; Woodwork (Wardrobes, TV Units, Cabinets)</option>
+            <option value="remodel">Space Remodeling &amp; Layout Fix (Fixing Bad Room Layouts)</option>
+          </select>
+        </div>
+
+        <div class="est-group">
+          <label>03 / When You Wan Start?</label>
+          <select class="est-select" id="est-time" onchange="calculateEstimate()">
+            <option value="sharp-sharp">Sharp Sharp / As Soon As Possible (Within 2 Weeks)</option>
+            <option value="1-3-months">Next 1 to 3 Months</option>
+            <option value="building-phase">Still Building / Future Project</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="est-result" id="est-result-box">
+        <div class="est-result-info">
+          <h4 id="est-summary-title">Full Key-in-Hand Duplex Transformation</h4>
+          <p id="est-summary-desc">Estimated Lead Time: 8–12 Weeks. Complete floor-to-ceiling overhaul including 3D designs, POP ceiling, custom woodwork, ambient lighting, and turnkey handover.</p>
+        </div>
+        <a href="#contact" class="btn-primary" id="est-cta-btn">Book Walkthrough For This Project &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL SECTION -->
+<section class="testimonial">
+  <div class="wrap">
+    <blockquote>"They planned around how we actually live &mdash; not how a catalogue said we should. Handover was seamless."</blockquote>
+    <cite>&mdash; Client, Ojodu Berger Residence, Lagos</cite>
+  </div>
+</section>
+
+<!-- FAQ ACCORDION SECTION -->
+<section class="faq section-pad" id="faq">
+  <div class="wrap">
+    <div class="eyebrow mono">Frequently Asked</div>
+    <h2 class="h2">Clear answers before we <em>meet</em>.</h2>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-trigger" onclick="toggleFaq(this)">
+          How does Pallium handle site walkthroughs in Lagos?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-content">
+          <p>We start every project with an in-person site walk-through across Lagos (Ojodu Berger, Ikeja, Lekki, Ikoyi, Victoria Island). We examine the existing natural light, structural constraints, and utility layouts before discussing design concepts.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger" onclick="toggleFaq(this)">
+          What is the typical timeline from concept to handover?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-content">
+          <p>Single-room or bespoke joinery projects typically require 3 to 5 weeks. Full-home turnkey residential and commercial commissions take between 6 to 12 weeks depending on custom fabrication and procurement scale.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger" onclick="toggleFaq(this)">
+          Do you fabricate joinery and furniture locally in Lagos?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-content">
+          <p>Yes. We partner with master craftsmen and joiners in Lagos for custom teak, brass, and stone fabrication while curating imported luxury lighting and specialty hardware.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger" onclick="toggleFaq(this)">
+          Can Pallium work around existing flooring or architectural features?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-content">
+          <p>Absolutey. Rather than gutting spaces unnecessarily, we excel at designing around characterful existing elements (such as terrazzo floors or exposed beams) to save budget while creating distinct spaces.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact section-pad" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <div class="eyebrow mono">Get in Touch</div>
+        <h2 class="h2">Start with a <em>walkthrough</em>, not a proposal.</h2>
+        <p class="contact-lead">Tell us about your space and what isn't working yet. We'll arrange a site visit and come back with a tailored plan, not a template.</p>
+        
+        <form class="contact-form" onsubmit="handleFormSubmit(event)">
+          <div class="form-group">
+            <input type="text" placeholder="Your Name" required>
+          </div>
+          <div class="form-group">
+            <input type="tel" placeholder="Phone Number / WhatsApp" required>
+          </div>
+          <div class="form-group">
+            <textarea rows="4" placeholder="Briefly describe your space & location (e.g. 4-bedroom terrace in Ikeja)..." required></textarea>
+          </div>
+          <button type="submit" class="cta-btn">
+            <span class="fill"></span>
+            <span class="label">Request Site Walkthrough</span>
+          </button>
+        </form>
+
+        <a href="https://wa.me/2347046824994?text=Hello%20Pallium%20Interiors,%20I%20would%20like%20to%20schedule%20a%20site%20walkthrough." target="_blank" class="whatsapp-link">
+          <span>💬 Chat Directly on WhatsApp &rarr;</span>
+        </a>
+      </div>
+
+      <div class="contact-info">
+        <dl>
+          <div>
+            <dt>Main Studio Location</dt>
+            <dd>45 Oremeta Street, Ojodu Berger,<br>Berger, Lagos, Nigeria</dd>
+          </div>
+          <div>
+            <dt>Direct Telephone</dt>
+            <dd><a href="tel:07046824994">0704 682 4994</a></dd>
+          </div>
+          <div>
+            <dt>Operating Hours</dt>
+            <dd>Monday &ndash; Saturday: 8:00am &ndash; 7:00pm</dd>
+          </div>
+          <div>
+            <dt>Commissions Coverage</dt>
+            <dd>Lagos Mainland, Lekki Phase 1, Ikoyi, Victoria Island &amp; West Africa</dd>
+          </div>
+        </dl>
+
+        <!-- GOOGLE MAP INTEGRATION -->
+        <div class="map-box" style="margin-top:2rem; width:100%; height:220px; border:1px solid var(--line-dark); border-radius:2px; overflow:hidden;">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3963.0247738221815!2d3.3644!3d6.6438!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b9347bf7b7529%3A0x6b8f3b060d407e78!2sOremeta%20St%2C%20Ojodu%20102142%2C%20Ikeja%2C%20Lagos!5e0!3m2!1sen!2sng!4v1700000000000!5m2!1sen!2sng" 
+            width="100%" 
+            height="100%" 
+            style="border:0; filter: grayscale(90%) invert(90%) contrast(120%);" 
+            allowfullscreen="" 
+            loading="lazy" 
+            title="Pallium Interiors Studio Location Map - Ojodu Berger Lagos">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>&copy; 2026 Pallium Interiors &amp; Designs. All Rights Reserved.</span>
+  <span>Studio: Ojodu Berger, Lagos</span>
+  <span class="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">&uarr; Back to Top</span>
+</footer>
+
+<!-- PROJECT SPECIFICATION MODAL -->
+<div class="modal" id="project-modal" onclick="closeModalOnBackdrop(event)">
+  <div class="modal-container">
+    <button class="modal-close" onclick="closeProjectModal()">&times;</button>
+    <div class="modal-media">
+      <img id="modal-img" src="" alt="Project view">
+    </div>
+    <div>
+      <div id="modal-category" class="mono" style="color:var(--brass-light); font-size:0.75rem;">Category</div>
+      <h3 id="modal-title" class="modal-title">Project Title</h3>
+      <p id="modal-desc" style="font-size:0.92rem; color:rgba(237,230,217,0.8); line-height:1.7; font-weight:300;">Project description...</p>
+      
+      <div class="modal-specs">
+        <div><strong>LOCATION:</strong> Lagos, Nigeria</div>
+        <div><strong>TAILORED MATERIALS:</strong> Smoked Teak, Patinated Brass, Honed Stone</div>
+        <div><strong>HANDOVER STATUS:</strong> Delivered &amp; Occupied</div>
+      </div>
+
+      <div style="margin-top:2rem;">
+        <a href="#contact" class="btn-primary" onclick="closeProjectModal()">Book Consultation &rarr;</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// 1. Header scroll effect (no overlap clashing)
+const siteHeader = id('site-header');
+window.addEventListener('scroll', ()=>{
+  if (window.scrollY > 40) {
+    siteHeader.classList.add('scrolled');
+  } else {
+    siteHeader.classList.remove('scrolled');
+  }
+  updateActiveNavLink();
+});
+
+function updateActiveNavLink() {
+  const sections = document.querySelectorAll('section[id]');
+  const scrollPos = window.scrollY + 120;
+  sections.forEach(sec => {
+    const top = sec.offsetTop;
+    const height = sec.offsetHeight;
+    const secId = sec.getAttribute('id');
+    const navLink = document.querySelector(`nav a[href="#${secId}"]`);
+    if (navLink) {
+      if (scrollPos >= top && scrollPos < top + height) {
+        document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+        navLink.classList.add('active');
+      }
+    }
+  });
+}
+
+// 2. Mobile Menu Toggle & Cancel/Close Controls
+const mobileToggle = id('mobile-toggle');
+const mobileClose = id('mobile-close');
+const mobileMenu = id('mobile-menu');
+const mobileLinks = document.querySelectorAll('.mobile-link');
+
+function closeMobileMenu() {
+  if (mobileToggle) mobileToggle.classList.remove('is-active');
+  if (mobileMenu) mobileMenu.classList.remove('is-active');
+  document.body.style.overflow = '';
+}
+
+function openMobileMenu() {
+  if (mobileToggle) mobileToggle.classList.add('is-active');
+  if (mobileMenu) mobileMenu.classList.add('is-active');
+  document.body.style.overflow = 'hidden';
+}
+
+if (mobileToggle) {
+  mobileToggle.addEventListener('click', ()=>{
+    if (mobileMenu.classList.contains('is-active')) {
+      closeMobileMenu();
+    } else {
+      openMobileMenu();
+    }
+  });
+}
+
+if (mobileClose) {
+  mobileClose.addEventListener('click', closeMobileMenu);
+}
+
+mobileLinks.forEach(link=>{
+  link.addEventListener('click', closeMobileMenu);
+});
+
+// Helper for element selection
+function id(str){ return document.getElementById(str); }
+
+// 3. Hero Entrance Animations
+const heroTl = gsap.timeline({defaults:{ease:"power3.out"}});
+heroTl
+  .to(".hero-eyebrow", {opacity:1, duration:0.01})
+  .to(".hero h1 .line span", {y:"0%", duration:1.1, stagger:0.12}, 0.1)
+  .to(".hero-sub", {opacity:1, y:0, duration:0.9}, 0.6)
+  .to(".hero-actions", {opacity:1, y:0, duration:0.8}, 0.7)
+  .to(".hero-meta", {opacity:1, duration:0.9}, 0.8)
+  .fromTo(".hero-img img", {scale:1.12}, {scale:1, duration:2.2, ease:"power2.out"}, 0);
+
+// Parallax hero zoom effect
+gsap.to(".hero-img img", {
+  yPercent: 15,
+  ease: "none",
+  scrollTrigger: { trigger:".hero", start:"top top", end:"bottom top", scrub:true }
+});
+
+// 4. Scroll reveals for section elements
+gsap.utils.toArray(".eyebrow, .h2, .phil-quote, .phil-body p, .service-row, .process-cell, .material-card, .testimonial blockquote, .contact-info").forEach(el=>{
+  gsap.fromTo(el, {opacity:0, y:24}, {
+    opacity:1, y:0, duration:0.85, ease:"power2.out",
+    scrollTrigger:{ trigger:el, start:"top 88%" }
+  });
+});
+
+// 5. Drape reveals
+gsap.utils.toArray(".drape-item").forEach((item, i)=>{
+  const media = item.querySelector(".drape-media");
+  const img = item.querySelector("img");
+  const fold = item.querySelector(".drape-fold");
+  const copy = item.querySelectorAll(".drape-num, .drape-title, .drape-desc, .drape-tags, .drape-action");
+
+  gsap.set(media, {clipPath:"polygon(0 0,100% 0,100% 0,0 0)"});
+  gsap.set(img, {scale:1.2});
+
+  const tl = gsap.timeline({ scrollTrigger:{ trigger:item, start:"top 78%" } });
+  tl.to(media, {clipPath:"polygon(0 0,100% 0,100% 100%,0 100%)", duration:1.1, ease:"power4.inOut"})
+    .to(fold, {opacity:0, duration:0.5, ease:"power1.out"}, "-=0.4")
+    .to(img, {scale:1, duration:1.3, ease:"power3.out"}, "-=1.0")
+    .fromTo(copy, {opacity:0, y:20}, {opacity:1, y:0, duration:0.8, stagger:0.06, ease:"power2.out"}, "-=0.8");
+});
+
+// 6. Project Filter Logic
+const filterBtns = document.querySelectorAll('.filter-btn');
+const drapeItems = document.querySelectorAll('.drape-item');
+
+filterBtns.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    filterBtns.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = btn.getAttribute('data-filter');
+
+    drapeItems.forEach(item=>{
+      const itemCat = item.getAttribute('data-category');
+      if (cat === 'all' || itemCat === cat) {
+        item.classList.remove('hidden');
+        gsap.fromTo(item, {opacity:0, y:20}, {opacity:1, y:0, duration:0.5});
+      } else {
+        item.classList.add('hidden');
+      }
+    });
+    ScrollTrigger.refresh();
+  });
+});
+
+// 7. Interactive Project Modal
+function openProjectModal(title, category, imgSrc, desc) {
+  id('modal-title').textContent = title;
+  id('modal-category').textContent = category.toUpperCase();
+  id('modal-img').src = imgSrc;
+  id('modal-desc').textContent = desc;
+  id('project-modal').classList.add('is-open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeProjectModal() {
+  id('project-modal').classList.remove('is-open');
+  document.body.style.overflow = '';
+}
+
+function closeModalOnBackdrop(e) {
+  if (e.target.id === 'project-modal') {
+    closeProjectModal();
+  }
+}
+
+document.addEventListener('keydown', (e)=>{
+  if (e.key === 'Escape') {
+    closeProjectModal();
+    closeMobileMenu();
+  }
+});
+
+// 8. Project Estimator Calculation
+function calculateEstimate() {
+  const space = id('est-space').value;
+  const scope = id('est-scope').value;
+  const time = id('est-time').value;
+
+  const titleEl = id('est-summary-title');
+  const descEl = id('est-summary-desc');
+
+  let title = "Custom Interior Project Setup";
+  let desc = "Estimated Lead Time: 4–8 Weeks. Includes spatial study, 3D renderings, material procurement, and site execution.";
+
+  if (space === 'duplex' && scope === 'turnkey') {
+    title = "Full Key-in-Hand Duplex Transformation";
+    desc = "Estimated Lead Time: 8–12 Weeks. Complete floor-to-ceiling overhaul including 3D designs, POP ceiling, custom woodwork, ambient lighting, and turnkey handover.";
+  } else if (space === 'flat' && scope === 'turnkey') {
+    title = "Complete Flat / Apartment Interior Setup";
+    desc = "Estimated Lead Time: 5–8 Weeks. Full turnkey design for living room, dining, master suite, lighting, custom joinery, and styling.";
+  } else if (space === 'parlour-room') {
+    title = "Parlour & Master Suite Touch-Up";
+    desc = "Estimated Lead Time: 3–4 Weeks. Custom TV console feature wall, plush seating curation, ambient lighting, and layout flow optimization.";
+  } else if (scope === 'woodwork') {
+    title = "Custom Joinery & Woodwork Package";
+    desc = "Estimated Lead Time: 3–5 Weeks. Made-in-Lagos solid teak wardrobes, kitchen cabinets, TV consoles, and decorative wall paneling.";
+  } else if (scope === 'remodel') {
+    title = "Space Flow & Layout Remodeling";
+    desc = "Estimated Lead Time: 4–6 Weeks. Fixing awkward floor plans, expanding parlour/dining flow, and optimizing light.";
+  } else if (space === 'office-shop') {
+    title = "Commercial Office / Retail Fit-Out";
+    desc = "Estimated Lead Time: 6–10 Weeks. Brand-aligned workplace layout, reception desks, executive offices, and durable finishes.";
+  }
+
+  if (time === 'sharp-sharp') {
+    desc += " Priority fast-track site walkthrough arranged within 48 hours.";
+  }
+
+  titleEl.textContent = title;
+  descEl.textContent = desc;
+}
+
+// 9. FAQ Accordion Toggle
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const content = item.querySelector('.faq-content');
+  const isOpen = item.classList.contains('is-open');
+
+  document.querySelectorAll('.faq-item').forEach(i=>{
+    i.classList.remove('is-open');
+    i.querySelector('.faq-content').style.maxHeight = null;
+  });
+
+  if (!isOpen) {
+    item.classList.add('is-open');
+    content.style.maxHeight = content.scrollHeight + 'px';
+  }
+}
+
+// 10. Contact Form Submit Handler
+function handleFormSubmit(e) {
+  e.preventDefault();
+  alert("Thank you for contacting Pallium Interiors. We have received your walkthrough request and our studio team will get back to you within 24 hours.");
+  e.target.reset();
+}
+</script>
+</body>
+</html>
